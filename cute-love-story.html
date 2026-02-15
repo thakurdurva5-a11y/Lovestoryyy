@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cute Love Story ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Trebuchet MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            padding: 20px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            background: white;
+            border-radius: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scene {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out forwards;
+        }
+
+        .scene.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .character {
+            font-size: 120px;
+            animation: bounce 1s infinite;
+            filter: drop-shadow(5px 5px 10px rgba(0, 0, 0, 0.2));
+        }
+
+        .text-content {
+            font-size: 2rem;
+            color: #ff69b4;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        .heart {
+            font-size: 80px;
+            animation: heartbeat 0.8s ease-in-out infinite;
+            margin: 20px;
+        }
+
+        .couple {
+            display: flex;
+            gap: 60px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .boy {
+            font-size: 100px;
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .girl {
+            font-size: 100px;
+            animation: slideInRight 1s ease-out;
+        }
+
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            animation: float 3s ease-in-out forwards;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 20px;
+            background: #ff69b4;
+            color: white;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .scene-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: #999;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                height: 500px;
+                border-radius: 20px;
+            }
+
+            .text-content {
+                font-size: 1.5rem;
+            }
+
+            .character {
+                font-size: 80px;
+            }
+
+            .couple {
+                gap: 30px;
+            }
+
+            .boy, .girl {
+                font-size: 70px;
+            }
+
+            .heart {
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="floating-hearts" id="floatingHearts"></div>
+
+        <!-- Scene 1: Meet -->
+        <div class="scene active">
+            <div class="character">👦</div>
+            <div class="text-content">It all started...</div>
+        </div>
+
+        <!-- Scene 2: First Meeting -->
+        <div class="scene">
+            <div class="couple">
+                <div class="boy">👨</div>
+                <div class="girl">👩</div>
+            </div>
+            <div class="text-content" style="margin-top: 30px;">When I saw you...</div>
+        </div>
+
+        <!-- Scene 3: Falling in Love -->
+        <div class="scene">
+            <div class="heart">❤️</div>
+            <div class="text-content">My heart said YES!</div>
+        </div>
+
+        <!-- Scene 4: Happy Times -->
+        <div class="scene">
+            <div class="couple">
+                <div class="boy">🥰</div>
+                <div class="girl">🥰</div>
+            </div>
+            <div class="text-content" style="margin-top: 30px;">Every moment with you is magical ✨</div>
+        </div>
+
+        <!-- Scene 5: Forever -->
+        <div class="scene">
+            <div class="text-content">You + Me =</div>
+            <div class="heart">❤️</div>
+            <div class="text-content">Forever & Always 💕</div>
+        </div>
+
+        <div class="scene-indicator">
+            <span id="sceneNumber">1</span> / 5
+        </div>
+
+        <div class="controls">
+            <button onclick="previousScene()">⬅️ Back</button>
+            <button onclick="nextScene()">Next ➡️</button>
+            <button onclick="autoPlay()">▶️ Play</button>
+        </div>
+    </div>
+
+    <script>
+        let currentScene = 0;
+        const totalScenes = 5;
+        let isAutoPlaying = false;
+        let autoPlayInterval;
+
+        function showScene(sceneIndex) {
+            const scenes = document.querySelectorAll('.scene');
+            scenes.forEach(scene => scene.classList.remove('active'));
+            
+            if (sceneIndex >= 0 && sceneIndex < totalScenes) {
+                scenes[sceneIndex].classList.add('active');
+                currentScene = sceneIndex;
+                document.getElementById('sceneNumber').textContent = sceneIndex + 1;
+                createFloatingHearts();
+            }
+        }
+
+        function nextScene() {
+            if (currentScene < totalScenes - 1) {
+                showScene(currentScene + 1);
+            } else {
+                showScene(0);
+            }
+        }
+
+        function previousScene() {
+            if (currentScene > 0) {
+                showScene(currentScene - 1);
+            } else {
+                showScene(totalScenes - 1);
+            }
+        }
+
+        function autoPlay() {
+            if (isAutoPlaying) {
+                clearInterval(autoPlayInterval);
+                isAutoPlaying = false;
+            } else {
+                isAutoPlaying = true;
+                autoPlayInterval = setInterval(() => {
+                    nextScene();
+                }, 2000);
+            }
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 8; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.innerHTML = '❤️';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.top = Math.random() * 100 + '%';
+                heart.style.animationDelay = (i * 0.3) + 's';
+                container.appendChild(heart);
+            }
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') previousScene();
+            if (e.key === 'ArrowRight') nextScene();
+        });
+
+        // Initialize
+        createFloatingHearts();
+    </script>
+</body>
+</html>
